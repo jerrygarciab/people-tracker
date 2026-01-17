@@ -1,0 +1,27 @@
+<mat-toolbar class="app-toolbar" color="primary">
+  <span class="brand">
+    <mat-icon aria-hidden="true">groups</mat-icon>
+    People Tracker
+  </span>
+
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/people" routerLinkActive="active">People</a>
+  <a mat-button routerLink="/manage" routerLinkActive="active">Manage</a>
+  <a mat-button routerLink="/dashboards" routerLinkActive="active">Dashboards</a>
+
+  <button
+    mat-icon-button
+    (click)="themeService.toggleTheme()"
+    [matTooltip]="themeService.isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+    aria-label="Toggle theme"
+  >
+    <mat-icon aria-hidden="true">
+      {{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}
+    </mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="container">
+  <router-outlet />
+</div>

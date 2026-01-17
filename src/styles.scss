@@ -1,0 +1,343 @@
+@use '@angular/material' as mat;
+
+// Light theme configuration using Material defaults
+$light-theme: mat.define-theme((
+  color: (
+    theme-type: light
+  ),
+  typography: (
+    brand-family: 'Inter',
+    plain-family: 'Inter'
+  ),
+  density: (
+    scale: 0
+  )
+));
+
+// Dark theme configuration
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark
+  ),
+  typography: (
+    brand-family: 'Inter',
+    plain-family: 'Inter'
+  ),
+  density: (
+    scale: 0
+  )
+));
+
+html {
+  @include mat.core();
+  @include mat.all-component-themes($light-theme);
+  height: 100%;
+}
+
+html.dark-mode {
+  @include mat.all-component-colors($dark-theme);
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #f5f5f5;
+  color: #212121;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark-mode body {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+// Light mode input styling
+.mat-mdc-form-field {
+  width: 100%;
+
+  .mdc-text-field--filled {
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    height: 56px !important;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    padding-bottom: 0 !important;
+  }
+
+  .mat-mdc-text-field-wrapper input,
+  .mat-mdc-text-field-wrapper textarea {
+    background: #ffffff !important;
+    color: #212121 !important;
+    caret-color: #6750a4 !important;
+    transition: all 0.2s ease !important;
+    box-sizing: border-box !important;
+    padding: 16px 12px !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+
+    &:focus {
+      background: #f9f9f9 !important;
+    }
+
+    &::placeholder {
+      color: #999999 !important;
+    }
+  }
+
+  .mdc-notched-outline {
+    border-radius: 8px !important;
+  }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: #d0d0d0 !important;
+  }
+
+  &.mat-focused .mdc-notched-outline__leading,
+  &.mat-focused .mdc-notched-outline__notch,
+  &.mat-focused .mdc-notched-outline__trailing {
+    border-color: #6750a4 !important;
+  }
+
+  .mat-mdc-form-field-label {
+    color: #666666 !important;
+  }
+
+  &.mat-focused .mat-mdc-form-field-label {
+    color: #6750a4 !important;
+  }
+}
+
+// Enhanced dark mode support for all sections
+html.dark-mode {
+  background: #121212;
+  color: #e0e0e0;
+
+  // Toolbar and header areas
+  .mat-toolbar {
+    background: #1e1e1e !important;
+    color: #e0e0e0 !important;
+  }
+
+  // Cards and surfaces
+  mat-card,
+  .mat-mdc-card {
+    background: #1e1e1e !important;
+    color: #e0e0e0 !important;
+  }
+
+  // Dialogs
+  .mat-mdc-dialog-container {
+    background: #1e1e1e !important;
+    color: #e0e0e0 !important;
+  }
+
+  // Forms and inputs - improved styling for dark mode
+  .mat-mdc-form-field {
+    width: 100%;
+
+    .mdc-text-field--filled {
+      background: #2a2a2a !important;
+      border-radius: 8px !important;
+      height: 56px !important;
+    }
+
+    .mat-mdc-text-field-wrapper {
+      padding-bottom: 0 !important;
+    }
+
+    .mat-mdc-text-field-wrapper input,
+    .mat-mdc-text-field-wrapper textarea {
+      background: #2a2a2a !important;
+      color: #e0e0e0 !important;
+      caret-color: #b299cc !important;
+      transition: all 0.2s ease !important;
+      box-sizing: border-box !important;
+      padding: 16px 12px !important;
+      border-radius: 8px !important;
+      font-size: 16px !important;
+      line-height: 1.5 !important;
+
+      &:focus {
+        background: #323232 !important;
+      }
+
+      &::placeholder {
+        color: #909090 !important;
+      }
+    }
+
+    .mdc-notched-outline {
+      border-radius: 8px !important;
+    }
+
+    .mat-mdc-form-field-label {
+      color: #b0b0b0 !important;
+    }
+
+    &.mat-focused .mat-mdc-form-field-label {
+      color: #b299cc !important;
+    }
+
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #424242 !important;
+    }
+
+    &.mat-focused .mdc-notched-outline__leading,
+    &.mat-focused .mdc-notched-outline__notch,
+    &.mat-focused .mdc-notched-outline__trailing {
+      border-color: #b299cc !important;
+    }
+  }
+
+  // Tables
+  .mat-mdc-table {
+    background: #1e1e1e !important;
+
+    .mat-mdc-header-cell {
+      background: #2a2a2a !important;
+      color: #e0e0e0 !important;
+      border-color: #424242 !important;
+    }
+
+    .mat-mdc-cell {
+      color: #e0e0e0 !important;
+      border-color: #424242 !important;
+    }
+
+    .mat-mdc-row:hover {
+      background: #2a2a2a !important;
+    }
+  }
+
+  // Chips and badges
+  .mat-mdc-chip {
+    background: #2a2a2a !important;
+    color: #e0e0e0 !important;
+
+    &.mat-mdc-chip-selected {
+      background: #6750a4 !important;
+      color: #ffffff !important;
+    }
+  }
+
+  // Autocomplete
+  .mat-mdc-autocomplete-panel {
+    background: #2a2a2a !important;
+
+    .mat-mdc-option {
+      color: #e0e0e0 !important;
+
+      &:hover {
+        background: #353535 !important;
+      }
+
+      &.mat-selected {
+        background: #6750a4 !important;
+        color: #ffffff !important;
+      }
+    }
+  }
+
+  // Buttons
+  .mat-mdc-button,
+  .mat-mdc-raised-button {
+    color: #e0e0e0 !important;
+
+    &.mat-primary {
+      color: #b299cc !important;
+    }
+  }
+
+  // Menu
+  .mat-mdc-menu-panel {
+    background: #2a2a2a !important;
+
+    .mat-mdc-menu-item {
+      color: #e0e0e0 !important;
+
+      &:hover {
+        background: #353535 !important;
+      }
+    }
+  }
+
+  // Snackbar
+  .mat-mdc-snack-bar-container {
+    background: #2a2a2a !important;
+    color: #e0e0e0 !important;
+  }
+
+  // Select dropdown
+  .mat-mdc-select-panel {
+    background: #2a2a2a !important;
+  }
+
+  // Text and headings
+  h1, h2, h3, h4, h5, h6 {
+    color: #e0e0e0 !important;
+  }
+
+  // Links
+  a {
+    color: #b299cc !important;
+
+    &:visited {
+      color: #9575d4 !important;
+    }
+  }
+
+  // Borders and dividers
+  .mat-divider {
+    border-color: #424242 !important;
+  }
+
+  // Scrollbar styling
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1e1e1e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 4px;
+
+    &:hover {
+      background: #616161;
+    }
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+// Card styling
+mat-card,
+.mat-mdc-card {
+  padding: 20px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  background: #ffffff !important;
+  color: #212121 !important;
+  margin-bottom: 8px;
+}
+
+html.dark-mode mat-card,
+html.dark-mode .mat-mdc-card {
+  background: rgba(30, 30, 30, 0.98) !important;
+  color: #e0e0e0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}

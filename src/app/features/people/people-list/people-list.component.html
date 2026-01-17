@@ -1,0 +1,175 @@
+<div class="page">
+  <mat-card>
+    <mat-card-title>People</mat-card-title>
+    <mat-card-subtitle>Search and filter across your projects & clients.</mat-card-subtitle>
+
+    <div class="actions">
+      <button mat-flat-button color="primary" (click)="addPerson()">
+        <mat-icon aria-hidden="true">person_add</mat-icon>
+        Add
+      </button>
+      <button mat-button (click)="clearFilters()">
+        <mat-icon aria-hidden="true">filter_alt_off</mat-icon>
+        Clear filters
+      </button>
+
+      @if (activeFilters().length > 0) {
+        <div class="filter-badges">
+          @for (filter of activeFilters(); track filter.field) {
+            <mat-chip>
+              <span>{{ filter.label }}: {{ filter.value }}</span>
+              <button
+                mat-icon-button
+                matChipRemove
+                [attr.aria-label]="'Clear ' + filter.label"
+                (click)="clearFilter(filter.field)"
+              >
+                <mat-icon>close</mat-icon>
+              </button>
+            </mat-chip>
+          }
+        </div>
+      }
+
+      <button mat-button (click)="exportToExcel()" [disabled]="filteredPeople().length === 0">
+        <mat-icon aria-hidden="true">download</mat-icon>
+        Export to Excel
+      </button>
+
+      <span class="count">
+        <mat-chip-set>
+          <mat-chip>{{ filteredPeople().length }} shown</mat-chip>
+          <mat-chip>{{ allPeople().length }} total</mat-chip>
+        </mat-chip-set>
+      </span>
+    </div>
+
+    <form class="filters" [formGroup]="filters">
+      <mat-form-field appearance="outline" class="search">
+        <mat-label>Search</mat-label>
+        <input matInput formControlName="search" placeholder="Name, ID, email, client, project..." />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Client</mat-label>
+        <mat-select formControlName="client">
+          <mat-option value="">All</mat-option>
+          @for (o of options().clients; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Project</mat-label>
+        <mat-select formControlName="project">
+          <mat-option value="">All</mat-option>
+          @for (o of options().projects; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Career Level</mat-label>
+        <mat-select formControlName="careerLevel">
+          <mat-option value="">All</mat-option>
+          @for (o of options().careerLevels; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Capability</mat-label>
+        <mat-select formControlName="capability">
+          <mat-option value="">All</mat-option>
+          @for (o of options().capabilities; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Practice</mat-label>
+        <mat-select formControlName="practice">
+          <mat-option value="">All</mat-option>
+          @for (o of options().practices; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>People Lead</mat-label>
+        <mat-select formControlName="peopleLead">
+          <mat-option value="">All</mat-option>
+          @for (o of options().peopleLeads; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Role ID</mat-label>
+        <mat-select formControlName="roleId">
+          <mat-option value="">All</mat-option>
+          @for (o of options().roleIds; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Location</mat-label>
+        <mat-select formControlName="location">
+          <mat-option value="">All</mat-option>
+          @for (o of options().locations; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Office</mat-label>
+        <mat-select formControlName="office">
+          <mat-option value="">All</mat-option>
+          @for (o of options().offices; track o) {
+            <mat-option [value]="o">{{ o }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </form>
+  </mat-card>
+
+  <mat-card class="table-card">
+    <div class="table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z0">
+        <!-- Dynamic columns for non-action columns -->
+        <ng-container *ngFor="let col of displayedColumns">
+          <ng-container *ngIf="col !== 'actions'" [matColumnDef]="col">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              {{ getColumnLabel(col) }}
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row[col] }}</td>
+          </ng-container>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row" class="actions-cell">
+            <button mat-icon-button (click)="edit(row)" aria-label="Edit">
+              <mat-icon aria-hidden="true">edit</mat-icon>
+            </button>
+            <button mat-icon-button (click)="remove(row)" aria-label="Remove">
+              <mat-icon aria-hidden="true">delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </mat-card>
+</div>

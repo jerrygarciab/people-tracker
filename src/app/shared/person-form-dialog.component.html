@@ -1,0 +1,88 @@
+<h2 mat-dialog-title>
+  {{ data.mode === 'create' ? 'Add person' : 'Edit person' }}
+</h2>
+
+<div mat-dialog-content class="content">
+  <div class="form-container">
+    <form [formGroup]="form" class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" />
+      @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+        <mat-error>Name is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Enterprise ID</mat-label>
+      <input matInput formControlName="enterpriseId" />
+      @if (form.controls.enterpriseId.touched && form.controls.enterpriseId.hasError('required')) {
+        <mat-error>Enterprise ID is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" />
+      @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+        <mat-error>Enter a valid email</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-divider class="divider" />
+
+    <mat-form-field appearance="outline">
+      <mat-label>Client</mat-label>
+      <input matInput formControlName="client" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Project</mat-label>
+      <input matInput formControlName="project" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Career Level</mat-label>
+      <input matInput formControlName="careerLevel" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Capability</mat-label>
+      <input matInput formControlName="capability" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Practice</mat-label>
+      <input matInput formControlName="practice" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>People Lead</mat-label>
+      <input matInput formControlName="peopleLead" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Role ID</mat-label>
+      <input matInput formControlName="roleId" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Location (lives)</mat-label>
+      <input matInput formControlName="location" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Office (deployed)</mat-label>
+      <input matInput formControlName="office" />
+    </mat-form-field>
+    </form>
+  </div>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()">
+    <mat-icon aria-hidden="true">save</mat-icon>
+    Save
+  </button>
+</div>

@@ -1,0 +1,88 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1 class="title">Dashboards</h1>
+      <p class="subtitle">
+        Create pie and column charts from your people data. Edit what each chart shows and export any chart to Excel.
+        <span class="muted">
+          Showing {{ counts().filtered }} of {{ counts().total }} people (using the same filters as the People view).
+        </span>
+      </p>
+
+      @if (activeFilters().length > 0) {
+        <div class="filters-bar">
+          <mat-chip-set aria-label="Active filters">
+            @for (f of activeFilters(); track f.label) {
+              <mat-chip>{{ f.label }}: {{ f.value }}</mat-chip>
+            }
+          </mat-chip-set>
+
+          <span class="spacer"></span>
+
+          <button mat-stroked-button (click)="clearFilters()" matTooltip="Clear the shared People filters">
+            <mat-icon aria-hidden="true">filter_alt_off</mat-icon>
+            Clear filters
+          </button>
+
+          <button mat-stroked-button [routerLink]="['/people']" matTooltip="Edit filters in the People view">
+            <mat-icon aria-hidden="true">tune</mat-icon>
+            Edit filters
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="actions">
+      <button mat-stroked-button (click)="downloadAllWidgets()" matTooltip="Download all charts as an .xlsx workbook">
+        <mat-icon aria-hidden="true">download</mat-icon>
+        Download all
+      </button>
+
+      <button mat-flat-button color="primary" (click)="addWidget()">
+        <mat-icon aria-hidden="true">add</mat-icon>
+        Add chart
+      </button>
+    </div>
+  </div>
+
+  <mat-divider />
+
+  <div class="grid">
+    @for (w of widgets(); track w.id) {
+      <mat-card class="widget">
+        <mat-card-header>
+          <mat-card-title>{{ w.title }}</mat-card-title>
+          <mat-card-subtitle>{{ getWidgetSubtitle(w) }}</mat-card-subtitle>
+
+          <span class="spacer"></span>
+
+          <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Widget menu">
+            <mat-icon aria-hidden="true">more_vert</mat-icon>
+          </button>
+
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="editWidget(w)">
+              <mat-icon aria-hidden="true">edit</mat-icon>
+              <span>Edit</span>
+            </button>
+            <button mat-menu-item (click)="downloadWidget(w)">
+              <mat-icon aria-hidden="true">download</mat-icon>
+              <span>Download Excel</span>
+            </button>
+            <mat-divider />
+            <button mat-menu-item (click)="deleteWidget(w)">
+              <mat-icon aria-hidden="true">delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="chart-wrap">
+            <canvas #canvas [attr.data-widget-id]="w.id"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</div>

@@ -1,0 +1,125 @@
+<div class="page">
+  <mat-card>
+    <mat-card-title>Manage People</mat-card-title>
+    <mat-card-subtitle>Add manually or import an Excel file.</mat-card-subtitle>
+
+    <div class="danger-zone">
+      <button mat-button color="warn" (click)="clearAll()">
+        <mat-icon aria-hidden="true">delete_forever</mat-icon>
+        Clear ALL local data
+      </button>
+      <span class="hint">(This MVP stores everything in your browser's localStorage.)</span>
+    </div>
+  </mat-card>
+
+  <mat-card>
+    <mat-tab-group>
+      <mat-tab label="Manual">
+        <div class="tab-content">
+          <form class="grid" [formGroup]="manualForm">
+            <mat-form-field appearance="outline">
+              <mat-label>Name</mat-label>
+              <input matInput formControlName="name" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Enterprise ID</mat-label>
+              <input matInput formControlName="enterpriseId" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input matInput formControlName="email" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline"><mat-label>Client</mat-label><input matInput formControlName="client" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Project</mat-label><input matInput formControlName="project" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Career Level</mat-label><input matInput formControlName="careerLevel" /></mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Capability</mat-label>
+              <input matInput formControlName="capability" [matAutocomplete]="capabilityAuto" />
+              <mat-autocomplete #capabilityAuto="matAutocomplete">
+                @for (option of filteredCapabilities(); track option) {
+                  <mat-option [value]="option">{{ option }}</mat-option>
+                }
+              </mat-autocomplete>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline">
+              <mat-label>Practice</mat-label>
+              <input matInput formControlName="practice" [matAutocomplete]="practiceAuto" />
+              <mat-autocomplete #practiceAuto="matAutocomplete">
+                @for (option of filteredPractices(); track option) {
+                  <mat-option [value]="option">{{ option }}</mat-option>
+                }
+              </mat-autocomplete>
+            </mat-form-field>
+            
+            <mat-form-field appearance="outline"><mat-label>People Lead Enterprise ID</mat-label><input matInput formControlName="peopleLead" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Role ID</mat-label><input matInput formControlName="roleId" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Location (lives)</mat-label><input matInput formControlName="location" /></mat-form-field>
+            <mat-form-field appearance="outline"><mat-label>Office (deployed)</mat-label><input matInput formControlName="office" /></mat-form-field>
+          </form>
+
+          <div class="footer">
+            <button mat-flat-button color="primary" (click)="addManual()">
+              <mat-icon aria-hidden="true">save</mat-icon>
+              Save
+            </button>
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Import Excel">
+        <div class="tab-content">
+          <p class="note">
+            Excel template headers (row 1) should be: Name, Enterprise ID, Email, Client, Project, Career Level,
+            Capability, Practice, People Lead, Role ID, Location, Office.
+          </p>
+
+          <div class="import-row">
+            <label for="file-input" class="file-input-label">
+              <input 
+                id="file-input"
+                type="file" 
+                accept=".xlsx,.xls" 
+                (change)="onFileSelected($event)"
+                class="file-input-hidden"
+              />
+              <span class="file-button">
+                <mat-icon>attach_file</mat-icon>
+                Choose File
+              </span>
+            </label>
+            <span class="file-name" *ngIf="selectedFileName()">{{ selectedFileName() }}</span>
+            <button mat-flat-button color="primary" [disabled]="!hasPreview()" (click)="importNow()">
+              <mat-icon aria-hidden="true">upload</mat-icon>
+              Import
+            </button>
+          </div>
+
+          <div *ngIf="importStats() as s">
+            <p class="stats">Preview rows: <b>{{ s.rows }}</b> · Skipped (missing required fields): <b>{{ s.invalid }}</b></p>
+          </div>
+
+          @if (hasPreview()) {
+            <div class="table-wrap">
+              <table mat-table [dataSource]="importPreview()" class="mat-elevation-z0">
+                @for (col of previewColumns(); track col) {
+                  <ng-container [matColumnDef]="col">
+                    <th mat-header-cell *matHeaderCellDef>{{ col }}</th>
+                    <td mat-cell *matCellDef="let row">{{ row[col] }}</td>
+                  </ng-container>
+                }
+
+                <tr mat-header-row *matHeaderRowDef="previewColumns()"></tr>
+                <tr mat-row *matRowDef="let row; columns: previewColumns()"></tr>
+              </table>
+            </div>
+          }
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card>
+</div>
