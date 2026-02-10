@@ -65,6 +65,7 @@ export class PeopleListComponent implements AfterViewInit {
     roleId: [''],
     location: [''],
     office: ['']
+
   });
 
   readonly allPeople = this.peopleService.records;

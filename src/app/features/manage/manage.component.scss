@@ -3,7 +3,7 @@
   gap: 16px;
   width: 100%;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .danger-zone {
@@ -22,7 +22,7 @@
   padding: 20px;
   box-sizing: border-box;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
   background: rgba(255, 255, 255, 0.98);
   border-radius: 12px;
   border: 1px solid #e0e0e0;
@@ -183,8 +183,45 @@
 }
 
 .table-wrap {
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: auto;
   margin-top: 10px;
+  max-height: 400px;
+  max-width: 100%;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+
+  table {
+    width: 100%;
+    table-layout: auto;
+
+    th, td {
+      padding: 8px 12px;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 150px;
+      min-width: 80px;
+    }
+
+    th {
+      background-color: #f5f5f5;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+  }
+}
+
+// Dark mode for table wrap
+::ng-deep html.dark-mode .table-wrap {
+  border-color: #424242;
+
+  table th {
+    background-color: #2a2a2a;
+  }
 }
 
 @media (max-width: 720px) {

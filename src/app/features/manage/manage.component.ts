@@ -39,6 +39,8 @@ const HEADER_MAP: Record<string, keyof PersonDraft> = {
   'peoplelead': 'peopleLead',
   'role id': 'roleId',
   'roleid': 'roleId',
+  'role': 'roleId',
+  'roles': 'roleId',
   'location': 'location',
   'office': 'office'
 };
@@ -236,13 +238,16 @@ export class ManagePeopleComponent {
 
     headerRow.forEach((h, idx) => {
       const field = HEADER_MAP[h];
-      if (field) colIndexToField.set(idx, field);
+      if (field) {
+        colIndexToField.set(idx, field);
+      }
     });
 
     const drafts: PersonDraft[] = [];
     let invalid = 0;
 
-    for (const r of rows.slice(1)) {
+    for (let rowIndex = 1; rowIndex < rows.length; rowIndex++) {
+      const r = rows[rowIndex];
       const draft: PersonDraft = {
         name: '',
         enterpriseId: '',
@@ -262,6 +267,11 @@ export class ManagePeopleComponent {
         const field = colIndexToField.get(i);
         if (!field) continue;
         (draft[field] as string) = String(r[i] ?? '').trim();
+      }
+
+      // Auto-generate email if missing but enterpriseId exists
+      if (!draft.email && draft.enterpriseId) {
+        draft.email = `${draft.enterpriseId}@accenture.com`;
       }
 
       if (!draft.enterpriseId || !draft.name || !draft.email) {
